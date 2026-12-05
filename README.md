@@ -1,113 +1,77 @@
-# just-the-docs-template
+# OAuth++ Documentation
 
-This is a *bare-minimum* template to create a [Jekyll] site that:
+Documentation for [OAuth++](https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842), an extensible OAuth 2.0 and OpenID Connect authentication plugin for Unreal Engine.
 
-- uses the [Just the Docs] theme;
-- can be built and published on [GitHub Pages];
-- can be built and previewed locally, and published on other platforms.
+Published site: <https://taigi100.github.io/OpenID_Docs/>
 
-More specifically, the created site:
+## What is documented
 
-- uses a gem-based approach, i.e. uses a `Gemfile` and loads the `just-the-docs` gem;
-- uses the [GitHub Pages / Actions workflow] to build and publish the site on GitHub Pages.
+- Getting started from installation to a first login.
+- OAuth 2.0 and OpenID Connect concepts needed to configure a provider.
+- Flow selection, public/confidential clients, PKCE, redirect URIs, tokens and backend requirements.
+- Enterprise SSO, Keycloak, Microsoft Entra ID, Okta and custom OpenID Connect providers.
+- Built-in Google, Facebook and Twitch support.
+- Calling authenticated APIs, token lifecycle and multiple sessions.
+- Security, troubleshooting, Blueprint and C++ API reference.
+- AI coding-agent integration files: [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt) and [`SKILL.md`](SKILL.md).
 
-To get started with creating a site, just click "[use this template]"!
+## Source of truth
 
-After completing the creation of your new site on GitHub, update it as needed:
+The documentation is based on the OAuth++ 1.0.0 public headers and the current Fab listing. Provider configurations marked "untested" are compatibility guidance, not official support. Verify engine versions, platforms and provider behavior for the package you use.
 
-## Replace the content of the template pages
+## Local development
 
-Update the following files to your own content:
+The site uses Jekyll and the Just the Docs theme.
 
-- `index.md` (your new home page)
-- `README.md` (information for those who access your site repo on GitHub)
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
-## Changing the version of the theme and/or Jekyll
+Open <http://localhost:4000/OpenID_Docs/>.
 
-Simply edit the relevant line(s) in the `Gemfile`.
+To build only:
 
-## Adding a plugin
+```bash
+bundle exec jekyll build
+```
 
-The Just the Docs theme automatically includes the [`jekyll-seo-tag`] plugin.
+The generated site is written to `_site/`.
 
-To add an extra plugin, you need to add it in the `Gemfile` *and* in `_config.yml`. For example, to add [`jekyll-default-layout`]:
+The GitHub Pages workflow uses Ruby 3.0. The Gemfile includes a few stdlib gems that Ruby 3.4 no longer bundles by default. If a local Ruby 3.4 build fails while loading `sassc`/`libsass`, use Ruby 3.0 or 3.3 for the site preview; this is a Jekyll 4.3/SassC toolchain issue, not a documentation issue.
 
-- Add the following to your site's `Gemfile`:
+## Regenerate consolidated agent documentation
 
-  ```ruby
-  gem "jekyll-default-layout"
-  ```
+`llms-full.txt` is generated from the Markdown pages:
 
-- And add the following to your site's `_config.yml`:
+```bash
+python3 scripts/build-llms-full.py
+```
 
-  ```yaml
-  plugins:
-    - jekyll-default-layout
-  ```
+Run it after editing documentation pages. The script strips front matter, makes internal links absolute and appends the agent skill.
 
-Note: If you are using a Jekyll version less than 3.5.0, use the `gems` key instead of `plugins`.
+## Repository layout
 
-## Publishing your site on GitHub Pages
+```text
+index.md                     Documentation home
+docs/                        Documentation pages
+docs/providers/              Provider guides
+docs/login_flows/            Flow guides
+docs/api/                    Blueprint and C++ API reference
+llms.txt                     Compact agent index
+llms-full.txt                Consolidated Markdown documentation
+SKILL.md                     Downloadable agent skill
+_plugins/copy_agent_skill.rb Copies SKILL.md as a static Markdown download
+scripts/build-llms-full.py   llms-full.txt generator
+_config.yml                  Jekyll configuration
+```
 
-1.  If your created site is `YOUR-USERNAME/YOUR-SITE-NAME`, update `_config.yml` to:
+## Contact
 
-    ```yaml
-    title: YOUR TITLE
-    description: YOUR DESCRIPTION
-    theme: just-the-docs
+- Email: <contact@taigi100.com>
+- Discord: `taigi100`
+- Fab: <https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842>
 
-    url: https://YOUR-USERNAME.github.io/YOUR-SITE-NAME
+## License
 
-    aux_links: # remove if you don't want this link to appear on your pages
-      Template Repository: https://github.com/YOUR-USERNAME/YOUR-SITE-NAME
-    ```
-
-2.  Push your updated `_config.yml` to your site on GitHub.
-
-3.  In your newly created repo on GitHub:
-    - go to the `Settings` tab -> `Pages` -> `Build and deployment`, then select `Source`: `GitHub Actions`.
-    - if there were any failed Actions, go to the `Actions` tab and click on `Re-run jobs`.
-
-## Building and previewing your site locally
-
-Assuming [Jekyll] and [Bundler] are installed on your computer:
-
-1.  Change your working directory to the root directory of your site.
-
-2.  Run `bundle install`.
-
-3.  Run `bundle exec jekyll serve` to build your site and preview it at `localhost:4000`.
-
-    The built site is stored in the directory `_site`.
-
-## Publishing your built site on a different platform
-
-Just upload all the files in the directory `_site`.
-
-## Customization
-
-You're free to customize sites that you create with this template, however you like!
-
-[Browse our documentation][Just the Docs] to learn more about how to use this theme.
-
-## Licensing and Attribution
-
-This repository is licensed under the [MIT License]. You are generally free to reuse or extend upon this code as you see fit; just include the original copy of the license (which is preserved when you "make a template"). While it's not necessary, we'd love to hear from you if you do use this template, and how we can improve it for future use!
-
-The deployment GitHub Actions workflow is heavily based on GitHub's mixed-party [starter workflows]. A copy of their MIT License is available in [actions/starter-workflows].
-
-----
-
-[^1]: [It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll#creating-your-site).
-
-[Jekyll]: https://jekyllrb.com
-[Just the Docs]: https://just-the-docs.github.io/just-the-docs/
-[GitHub Pages]: https://docs.github.com/en/pages
-[GitHub Pages / Actions workflow]: https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/
-[Bundler]: https://bundler.io
-[use this template]: https://github.com/just-the-docs/just-the-docs-template/generate
-[`jekyll-default-layout`]: https://github.com/benbalter/jekyll-default-layout
-[`jekyll-seo-tag`]: https://jekyll.github.io/jekyll-seo-tag
-[MIT License]: https://en.wikipedia.org/wiki/MIT_License
-[starter workflows]: https://github.com/actions/starter-workflows/blob/main/pages/jekyll.yml
-[actions/starter-workflows]: https://github.com/actions/starter-workflows/blob/main/LICENSE
+Documentation content is provided under the repository's existing license. OAuth++ itself is a commercial Fab product.

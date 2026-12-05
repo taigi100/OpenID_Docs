@@ -1,8 +1,16 @@
 ---
 title: CHANGELOG
 layout: default
-nav_order: 6
+nav_order: 15
+description: OAuth++ plugin changelog and documentation update notes.
 ---
+
+# Documentation update
+
+The documentation site was restructured to cover enterprise SSO, Keycloak,
+Microsoft Entra ID, Okta, custom OpenID Connect providers, flow selection,
+security, token lifecycle, troubleshooting, the public Blueprint and C++ API,
+and AI coding-agent integration. Plugin version history is unchanged below.
 
 # Version 1.0.0
 

@@ -1,0 +1,64 @@
+# OAuth++
+
+> OAuth++ is an extensible OAuth 2.0 and OpenID Connect authentication plugin for Unreal Engine. It targets enterprise SSO, Keycloak, Microsoft Entra ID, Okta, custom/self-hosted OpenID Connect providers, and Google, Facebook and Twitch login. It provides a system-browser authorization-code flow, an embedded-browser flow for Facebook and Twitch, Blueprint and C++ APIs, a local loopback callback server, and an access-token success callback.
+
+OAuth++ is a client-side plugin, not an identity provider or backend. It does not implement PKCE, refresh tokens, logout/revocation, ID-token validation, discovery, device-code login, SAML/WS-Federation or SCIM provisioning. Client secrets shipped in a game are not confidential. Verify the exact plugin version, engine version, platform and provider compatibility before purchase or production use.
+
+Fab listing: https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842
+Documentation home: https://taigi100.github.io/OpenID_Docs/
+Consolidated Markdown: https://taigi100.github.io/OpenID_Docs/llms-full.txt
+Agent skill: https://taigi100.github.io/OpenID_Docs/SKILL.md
+Contact: contact@taigi100.com | Discord: taigi100
+
+## Start here
+
+- [Documentation home](https://taigi100.github.io/OpenID_Docs/): positioning, what OAuth++ solves, what it does not solve, documentation map.
+- [Getting Started](https://taigi100.github.io/OpenID_Docs/docs/getting_started.html): install, configure an identity provider, call Login from Blueprint or C++, verify a first login.
+- [OAuth 2.0 and OpenID Connect Concepts](https://taigi100.github.io/OpenID_Docs/docs/general_concepts.html): public vs confidential clients, PKCE, scopes, redirect URIs, tokens, refresh, state, discovery.
+- [Choosing a Login Flow](https://taigi100.github.io/OpenID_Docs/docs/choose_flow.html): decision tree and comparison table, including when a backend is necessary.
+- [Troubleshooting](https://taigi100.github.io/OpenID_Docs/docs/common_issues.html): redirect URI, callback, token exchange, port, provider, platform and multi-session errors.
+
+## Providers
+
+- [Provider support matrix](https://taigi100.github.io/OpenID_Docs/docs/providers/providers.html): built-in versus compatibility support, verification status, prerequisites and error categories.
+- [Google](https://taigi100.github.io/OpenID_Docs/docs/providers/google.html): built-in external authorization-code flow, Google Cloud setup, user-info, limitations.
+- [Facebook](https://taigi100.github.io/OpenID_Docs/docs/providers/facebook.html): built-in external authorization-code and embedded implicit flows, Graph API, long-lived tokens.
+- [Twitch](https://taigi100.github.io/OpenID_Docs/docs/providers/twitch.html): built-in external authorization-code and embedded implicit flows, Helix API.
+- [Keycloak](https://taigi100.github.io/OpenID_Docs/docs/providers/keycloak.html): realm/client setup, endpoint configuration, C++ subclass, user-info and roles. Untested by the plugin author.
+- [Microsoft Entra ID](https://taigi100.github.io/OpenID_Docs/docs/providers/entra-id.html): app registration, tenant endpoints, scopes, Microsoft Graph. Untested by the plugin author.
+- [Okta](https://taigi100.github.io/OpenID_Docs/docs/providers/okta.html): OIDC app, authorization server endpoints, scopes and API access. Untested by the plugin author.
+- [Custom OpenID Connect providers](https://taigi100.github.io/OpenID_Docs/docs/providers/custom-oidc.html): requirements, endpoint template, compatibility subclass, PKCE/backend decision.
+- [Auth0 compatibility section](https://taigi100.github.io/OpenID_Docs/docs/providers/custom-oidc.html#auth0): standard OIDC endpoint pattern. Not officially tested.
+
+## Enterprise and security
+
+- [Enterprise Single Sign-On in Unreal Engine](https://taigi100.github.io/OpenID_Docs/docs/enterprise_sso.html): SSO architecture, conditional access, backend-for-frontend, integration checklist.
+- [Calling Authenticated APIs](https://taigi100.github.io/OpenID_Docs/docs/third_party_apis.html): per-request headers, global header, provider API examples, 401 handling, backend validation.
+- [Token Lifecycle and Multiple Sessions](https://taigi100.github.io/OpenID_Docs/docs/token_lifecycle.html): expiry, refresh, logout, storage, concurrent logins, multiple providers.
+- [Security Guide](https://taigi100.github.io/OpenID_Docs/docs/security.html): client secrets, PKCE, state, redirect URIs, loopback risks, embedded browsers, token validation.
+- [Evaluate OAuth++](https://taigi100.github.io/OpenID_Docs/docs/evaluation.html): compatibility checklist, fit matrix, questions for the author, manual verification list.
+
+## Login flows
+
+- [Login Flows overview](https://taigi100.github.io/OpenID_Docs/docs/login_flows/login_flows.html): which parameter class selects which flow.
+- [External Browser](https://taigi100.github.io/OpenID_Docs/docs/login_flows/external_browser.html): recommended system-browser authorization-code flow.
+- [Embedded Browser](https://taigi100.github.io/OpenID_Docs/docs/login_flows/embedded_browser.html): Facebook/Twitch implicit flow, risks and limitations.
+
+## API reference
+
+- [API Reference overview](https://taigi100.github.io/OpenID_Docs/docs/api_reference.html): public classes, delegates, dispatch, include paths, engine/platform metadata.
+- [Blueprint API](https://taigi100.github.io/OpenID_Docs/docs/api/blueprint.html): subsystem node, Login pins, parameter fields, browser widget, header helper.
+- [C++ API](https://taigi100.github.io/OpenID_Docs/docs/api/cpp.html): Build.cs, includes, subsystem, delegates, parameter classes, minimal login, custom subclass.
+- [Plugin Architecture](https://taigi100.github.io/OpenID_Docs/docs/plugin_architecture.html): flow interface, dispatch, external/embedded internals, adding a provider.
+
+## AI agent integration
+
+- [AI Coding Agent Integration](https://taigi100.github.io/OpenID_Docs/docs/agent_integration.html): files, evaluation prompt, integration prompts, debugging prompt, security review prompt, limits.
+- [llms-full.txt](https://taigi100.github.io/OpenID_Docs/llms-full.txt): consolidated Markdown documentation.
+- [SKILL.md](https://taigi100.github.io/OpenID_Docs/SKILL.md): downloadable agent skill.
+
+## Project and support
+
+- [Changelog](https://taigi100.github.io/OpenID_Docs/docs/CHANGELOG.html): plugin version history and documentation update note.
+- [Fab listing](https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842): purchase and version metadata.
+- [Source repository for this documentation](https://github.com/taigi100/OpenID_Docs): documentation source.

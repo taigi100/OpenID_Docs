@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taigi100.github.io/OpenID_Docs/sitemap.xml

@@ -1,13 +1,42 @@
 title: OAuth++ Docs
-description: Docs for OAuth++ plugin
+description: >-
+  OAuth++ is an extensible OAuth 2.0 and OpenID Connect authentication plugin
+  for Unreal Engine. Documentation for enterprise SSO, Keycloak, Microsoft
+  Entra ID, Okta, custom identity providers, Google, Facebook and Twitch.
 theme: just-the-docs
 
-url: https://taigi100.github.io/OpenID_Docs/
+url: https://taigi100.github.io
+baseurl: /OpenID_Docs
 
 # logo: "/assets/images/logo.png"
 
+search_enabled: true
+search:
+  heading_level: 2
+  previews: 3
+  preview_words_before: 5
+  preview_words_after: 10
+  tokenizer_separator: /[\s\-/]+/
+  rel_url: true
+  button: false
+
+heading_anchors: true
+nav_sort: case_insensitive
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
 aux_links:
-  OAuth++ Marketplace Page: https://www.unrealengine.com/marketplace/en-US/product/openid-client-plugin
+  Get OAuth++ on Fab: https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842
+
+aux_links_new_tab: true
+
+footer_content: >-
+  Copyright &copy; taigi100. OAuth++ is available on
+  <a href="https://www.fab.com/listings/ededcd3b-001b-4cf1-b23e-1aecd42d3842">Fab</a>.
+  Documentation and integration questions: <a href="mailto:contact@taigi100.com">contact@taigi100.com</a>
+  or Discord <code>taigi100</code>. See the <a href="https://taigi100.github.io/OpenID_Docs/docs/evaluation.html">evaluation guide</a>
+  and <a href="https://taigi100.github.io/OpenID_Docs/docs/agent_integration.html">AI agent integration</a> pages.
 
 mermaid:
   # Version of mermaid library
@@ -23,3 +52,6 @@ callouts:
   note:
     title: Note
     color: purple
+
+plugins:
+  - jekyll-sitemap
